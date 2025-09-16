@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Unity Web Player | Colorea los deportes</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body style="margin-top: 35px; background: #ffffff;">
+  <!-- Pantalla de carga -->
+  <div id="loader">
+    <div class="loader-content">
+      <img src="logo.png" alt="Mi Logo" class="logo" />
+      <div class="progress-bar">
+        <div class="progress"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contenedor con relación 4:3 -->
+  <div id="unity-wrapper">
+    <canvas id="unity-canvas" tabindex="-1"></canvas>
+  </div>
+
+  <script>
+    var buildUrl = "Build";
+    var loaderUrl = buildUrl + "/WebGL_NoCompression.loader.js";
+    var config = {
+      dataUrl: buildUrl + "/WebGL_NoCompression.data",
+      frameworkUrl: buildUrl + "/WebGL_NoCompression.framework.js",
+      codeUrl: buildUrl + "/WebGL_NoCompression.wasm",
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: "Pan Pam",
+      productName: "Colorea los deportes",
+      productVersion: "1.0",
+      matchWebGLToCanvasSize: true
+    };
+
+    var script = document.createElement("script");
+    script.src = loaderUrl;
+    script.onload = () => {
+      createUnityInstance(document.querySelector("#unity-canvas"), config, (progress) => {
+        document.querySelector(".progress").style.width = (progress * 100) + "%";
+      }).then(() => {
+        const loader = document.getElementById("loader");
+        loader.classList.add("fade-out");
+        loader.addEventListener("transitionend", () => {
+          loader.style.display = "none";
+        }, { once: true });
+      }).catch((message) => {
+        alert(message);
+      });
+    };
+    document.body.appendChild(script);
+  </script>
+</body>
+</html>
